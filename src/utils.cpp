@@ -76,6 +76,12 @@ bool CheckCell(int row, int col, char sign,
  */
 bool ReadMove(int& row, int& col) {
   if (!(cin >> row >> col)) {
+    if (cin.eof()) {
+      // Input has ended (Ctrl+D / Ctrl+Z, or a closed pipe): nothing more
+      // can be read, so retrying would loop forever.
+      cout << "\nInput closed. Goodbye.\n";
+      std::exit(0);
+    }
     cin.clear();
     cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     cout << "Invalid input. Enter two numbers.\n";

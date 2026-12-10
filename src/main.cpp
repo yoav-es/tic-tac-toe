@@ -93,7 +93,7 @@ int main() {
     cout << "Score: X=" << score_x << " | O=" << score_o << "\n";
 
     cout << "Play again? (y/n): ";
-    char again;
+    char again = 'n';  // also covers input ending here
     cin >> again;
 
     if (again != 'y' && again != 'Y') {

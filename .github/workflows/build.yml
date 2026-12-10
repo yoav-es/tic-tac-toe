@@ -1,7 +1,7 @@
 # build.yml
 # GitHub Actions workflow that builds the Tic-Tac-Toe project on Linux,
 # Windows, and macOS using a matrix strategy to ensure cross-platform
-# compatibility.name: Build C++ Project
+# compatibility.
 
 name: Build
 

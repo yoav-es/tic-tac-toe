@@ -9,20 +9,21 @@ It supports repeated play, score tracking, and clear board rendering with colore
 
 ---
 
-## Project structure – Tic-Tac-Toe
+## Project structure
 
-TicTacToe/
-  src/
-    main.cpp                  # Main game loop, turn order, score tracking
-    utils.cpp                 # Utility functions: board display, input handling, win detection
-  include/
-    utils.hpp                 # Declarations and inline helpers for board checks
-  CMakeLists.txt              # Build configuration with CMake
-  Dockerfile                  # Containerization for building and running the game
-  LICENSE                     # MIT License
-  .github/workflows/
-    build.yml                 # GitHub Actions workflow for cross-platform builds
-    release.yml               # GitHub Actions workflow for tagged releases
+```
+src/
+  main.cpp          # game loop, turn order, score tracking
+  utils.cpp         # board display, input handling, win detection
+include/
+  utils.hpp         # declarations and inline helpers for board checks
+CMakeLists.txt      # CMake build
+Dockerfile          # build and run in a container
+.github/workflows/
+  ci.yml            # builds on Linux, Windows and macOS on every push
+  build.yml         # the shared cross-platform build
+  release.yml       # tagged releases with downloadable binaries
+```
 
 ---
 
@@ -47,43 +48,37 @@ Grab the latest precompiled binaries here:
 
 ---
 
-## Using g++
-  Direct compilation without CMake:
-  ```bash
-  g++ src/main.cpp src/utils.cpp -I include -o tictactoe.exe
-   ```
-  ./tictactoe.exe
+## Build and run
 
-  ## Build and run
+### With CMake
 
-  ### Using CMake
-  
-  1. **Configure:**
-  ```
-    cmake -B build -S .
-  ```
-  2. **Build:**
-  ```
-    cmake --build build
-  ```
-  3. **Run:**
-  ```
-    ./build/tictactoe
-  ```
-  ### Using Docker
-  1. **Build image:**
-  ```
-    docker build -t tictactoe .
-  ```
-  2. **Run container:**
-  ```
-    docker run -it tictactoe
-  ```
+```bash
+cmake -B build -S .
+cmake --build build
+./build/tictactoe          # Windows with Visual Studio: build\Debug\tictactoe.exe
+```
+
+### With g++ directly
+
+```bash
+g++ -std=c++17 src/main.cpp src/utils.cpp -I include -o tictactoe
+./tictactoe
+```
+
+### With Docker
+
+```bash
+docker build -t tictactoe .
+docker run -it --rm tictactoe
+```
+
+Enter moves as `row column`, for example `1 1` for the centre.
 
 ---
 
 ## GitHub Actions
 
+- **CI (ci.yml):** runs the build below on every push and pull request.
 - **Build workflow (build.yml):** Compiles the project on Linux, Windows, and macOS with CMake and uploads platform-specific artifacts.
 - **Release workflow (release.yml):** Triggers on version tags (v*) and publishes a GitHub Release with bundled artifacts.
 
