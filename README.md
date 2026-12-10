@@ -1,5 +1,9 @@
 # Tic-Tac-Toe – C++ game
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![C++17](https://img.shields.io/badge/C++17-00599C?logo=cplusplus&logoColor=white)
+![CMake](https://img.shields.io/badge/CMake-064F8C?logo=cmake&logoColor=white)
+
 A simple command-line Tic-Tac-Toe game implemented in modern C++17.  
 It supports repeated play, score tracking, and clear board rendering with colored output for players.
 
