@@ -1,0 +1,17 @@
+# CI: runs on every push and pull request, and on demand (Actions tab).
+# A learning project: actions are pinned to their major version, without
+# Dependabot, so it needs no upkeep.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The same build the release uses: Linux, Windows and macOS
+    uses: ./.github/workflows/build.yml
